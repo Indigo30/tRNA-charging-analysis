@@ -52,7 +52,7 @@ with open(args.samples,'r') as f:
 
         JOB.step_start(step_name='call', memory="100G")
         JOB.add_process(f'{python2} {shlex.quote(os.path.join(script_dir, "tRNA_bam_recovery_PE.py"))} -i bowtie2.sam -o bowtie2.bam -f read1.cutadapt.fastq -r read2.cutadapt.fastq')
-        JOB.add_process(f'{python2} {shlex.quote(os.path.join(script_dir, "filter_tRNA_alignments.v2.py"))} -i bowtie2.bam -o tRNA.filtered.bam')
+        JOB.add_process(f'{python2} {shlex.quote(os.path.join(script_dir, "filter_tRNA_alignments.py"))} -i bowtie2.bam -o tRNA.filtered.bam')
         JOB.add_process(f'{samtools} sort -o tRNA.filtered.sorted.bam tRNA.filtered.bam')
         JOB.add_process(f'{samtools} index tRNA.filtered.sorted.bam')
         JOB.add_process(f'{python3} {shlex.quote(os.path.join(script_dir, "pileup_tRNA_bases_PE_charg_ratio_v3.py"))} -b tRNA.filtered.sorted.bam -r {ref} -o {shlex.quote(name + ".pileup.res.txt")}')

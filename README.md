@@ -32,7 +32,7 @@ Run `python3 src/hg19_tRNA_aminoacylation.py -h` for executable options. Paths i
 ## Usage
 
 1. `src/tRNA_bam_recovery_PE.py` restores sequences from adapter-trimmed paired-end FASTQ files by read name. It reverse-complements matched read 2 sequences.
-2. `src/filter_tRNA_alignments.v2.py` filters alignments based on their reference assignments and alignment scores. Input records with the same read name must be consecutive, and the script expects Bowtie2 alignment score tags.
+2. `src/filter_tRNA_alignments.py` filters alignments based on their reference assignments and alignment scores. Input records with the same read name must be consecutive, and the script expects Bowtie2 alignment score tags.
 3. `src/pileup_tRNA_bases_PE_charg_ratio_v3.py` counts primary alignment records ending at the final or penultimate reference position and calculates their ratio. It requires a coordinate-sorted, indexed BAM and matching reference FASTA. Interpretation as CCA and CC requires reference sequences with appropriate CCA termini.
 
 By default the charging script excludes duplicates, secondary and supplementary alignments, requires MAPQ ≥ 10, and reports a ratio and 95% Wilson confidence interval for coverage ≥ 10. It counts alignment records and does not inspect the actual terminal read base.
@@ -45,7 +45,7 @@ Replace the filenames with your own. The input SAM is expected to be grouped by 
 python2.7 src/tRNA_bam_recovery_PE.py \
   -i bowtie2.sam -f read1.cutadapt.fastq -r read2.cutadapt.fastq -o restored.bam
 
-python2.7 src/filter_tRNA_alignments.v2.py -i restored.bam -o filtered.bam
+python2.7 src/filter_tRNA_alignments.py -i restored.bam -o filtered.bam
 
 samtools sort -o filtered.sorted.bam filtered.bam
 samtools index filtered.sorted.bam
